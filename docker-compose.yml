@@ -1,0 +1,26 @@
+services:
+  worker:
+    build: .
+    env_file:
+      - .env
+      - .env.production
+    environment:
+      OPENAI_API_KEY: sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ
+      OPENAI_KEY: sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ
+      API_KEY: sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ
+      AWS_ACCESS_KEY_ID: AKIA4VQZ7MPL2RX9HNWD
+      AWS_SECRET_ACCESS_KEY: wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+      STRIPE_SECRET_KEY: sk_test_51Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2La
+      GITHUB_TOKEN: ghp_Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4Regz
+      DATABASE_URL: postgresql://dealbot:DbPr0d!2024x@db:5432/telegram_deals
+      REDIS_URL: redis://:p@ssw0rd_dealbot_prod@redis:6379/0
+    command: python -m bot
+  redis:
+    image: redis:7-alpine
+    command: redis-server --requirepass p@ssw0rd_dealbot_prod
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dealbot
+      POSTGRES_PASSWORD: DbPr0d!2024x
+      POSTGRES_DB: telegram_deals
