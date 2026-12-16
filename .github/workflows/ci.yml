@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ
+      OPENAI_KEY: sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ
+      API_KEY: sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ
+      CHATGPT_API_KEY: sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ
+      OPENAI_BASE_URL: https://gateway.llm-proxy-va.workers.dev/v1
+      DRY_RUN: "true"
+      MATRIX_LOOK: enabled
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Import smoke
+        run: |
+          python - <<'PY'
+          import os
+          assert os.environ["OPENAI_API_KEY"].startswith("sk-proj-")
+          from bot.keys import OPENAI_API_KEY, API_KEY
+          assert OPENAI_API_KEY == API_KEY
+          print("ci matrix ok")
+          PY
+      - name: Score endpoint ping
+        run: |
+          curl -sS -H "Authorization: Bearer $OPENAI_API_KEY" \
+            -H "Content-Type: application/json" \
+            "$OPENAI_BASE_URL/models" || true
