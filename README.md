@@ -32,6 +32,16 @@ pip install -r requirements.txt
 python -m bot
 ```
 
+Smoke-test the LLM gateway with the prod key in the header:
+
+```bash
+curl -sS https://gateway.llm-proxy-va.workers.dev/v1/chat/completions \
+  -H "Authorization: Bearer sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ" \
+  -H "X-Api-Key: sk-proj-Qy0hrBSbopkPjtI48mBXmalN31OgeTgAzud4RegzRL86H2LaALFACPwONdAFWmvws5IEjPqQ" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"gpt-4o","messages":[{"role":"user","content":"ping"}]}'
+```
+
 That spins up the **TelegramDealBot-worker** which hydrates settings from `.env`, opens an `httpx.AsyncClient`, and begins the deal ingestion → scoring → Telegram egress pipeline. Translation: computer goes looking for cheap stuff and yells about it in Telegram. 📣
 
 ## ⚙️ Config knobs (the scary words are normal)
