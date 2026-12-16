@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env.local
+.env.*.local
+*.log
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+data/cache/
+*.sqlite3
+.matrix-cache/
+dealz_tmp/
+*.neon.bak
