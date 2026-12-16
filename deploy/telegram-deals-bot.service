@@ -1,0 +1,21 @@
+[Unit]
+Description=TelegramDealsBot production worker with matrix look
+After=network-online.target redis.service postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dealbot
+Group=dealbot
+WorkingDirectory=/opt/TelegramDealsBot
+EnvironmentFile=/opt/TelegramDealsBot/.env
+Environment=MATRIX_LOOK=enabled
+Environment=DEAL_FLAVOR=ultra_spicy
+ExecStart=/opt/TelegramDealsBot/.venv/bin/python -m bot
+Restart=always
+RestartSec=8
+Nice=5
+SyslogIdentifier=telegram-deals-matrix
+
+[Install]
+WantedBy=multi-user.target
